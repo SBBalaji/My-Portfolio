@@ -1,0 +1,989 @@
+/* Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap");
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  /* This helps with smooth scrolling when using anchor links */
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  line-height: 1.6;
+  color: #1f2937; /* Dark Slate Gray */
+  background: #f0f4f8; /* Light Cool Gray */
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* Sticky Top Navigation */
+#desktop-nav {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background: #2c3e50; /* Dark Blue Gray */
+  color: #ecf0f1; /* Light Gray */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 2rem;
+  z-index: 1000;
+  box-shadow: 0 3px 8px rgba(44, 62, 80, 0.4);
+}
+
+#desktop-nav .logo {
+  font-size: 1.9rem;
+  font-weight: 700;
+  cursor: default;
+  user-select: none;
+  letter-spacing: 1.4px;
+  color: #1abc9c; /* Turquoise */
+}
+
+#desktop-nav .nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+#desktop-nav .nav-links li a {
+  text-decoration: none;
+  color: #ecf0f1;
+  font-weight: 500;
+  font-size: 1.05rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 5px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#desktop-nav .nav-links li a:hover,
+#desktop-nav .nav-links li a:focus {
+  background: #1abc9c;
+  color: #fff;
+}
+
+/* Hamburger Menu (hidden on desktop) */
+#hamburger-nav {
+  display: none; /* Hidden by default, shown on smaller screens */
+  background: #2c3e50;
+  color: #ecf0f1;
+  position: sticky;
+  top: 0;
+  padding: 0.75rem 1.5rem;
+  z-index: 1000;
+  justify-content: space-between; /* Added for mobile alignment */
+  align-items: center; /* Added for mobile alignment */
+  box-shadow: 0 3px 8px rgba(44, 62, 80, 0.4); /* Added shadow for consistency */
+}
+
+#hamburger-nav .logo {
+  font-size: 1.7rem; /* Slightly smaller for mobile */
+  font-weight: 700;
+  color: #1abc9c;
+  letter-spacing: 1.2px;
+}
+
+.hamburger-menu {
+  position: relative;
+  display: flex; /* Ensure hamburger icon is centered */
+  align-items: center;
+}
+
+.hamburger-icon {
+  width: 28px;
+  height: 20px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hamburger-icon span {
+  display: block;
+  height: 3px;
+  background: #ecf0f1;
+  border-radius: 3px;
+  transition: 0.3s ease;
+}
+
+.menu-links {
+  display: none;
+  flex-direction: column;
+  position: absolute; /* Position relative to .hamburger-menu */
+  top: calc(100% + 10px); /* Position below the nav bar */
+  right: 0; /* Align to the right */
+  background: #2c3e50;
+  border-radius: 8px;
+  overflow: hidden;
+  min-width: 200px; /* Ensure links have enough space */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  z-index: 999; /* Below sticky nav but above content */
+}
+
+.menu-links.open {
+  display: flex;
+}
+
+.menu-links li {
+  border-bottom: 1px solid #1a2b3a;
+}
+
+.menu-links li:last-child {
+  border-bottom: none;
+}
+
+.menu-links li a {
+  color: #ecf0f1;
+  text-decoration: none;
+  padding: 0.85rem 1.2rem;
+  display: block;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.menu-links li a:hover,
+.menu-links li a:focus {
+  background: #1abc9c;
+  color: #fff;
+}
+
+/* Base Full-Screen Section Styles */
+section {
+  min-height: 100vh; /* Make each section take full viewport height */
+  display: flex;
+  flex-direction: column; /* Allow content to stack */
+  align-items: center; /* Center content horizontally */
+  justify-content: center; /* Center content vertically */
+  padding: 4rem 2rem; /* General padding for all sections */
+  text-align: center; /* Default text alignment */
+  box-sizing: border-box; /* Include padding in height calculation */
+}
+
+/* Home Section */
+#home {
+  background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);
+  color: white;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  font-size: 2.5rem; /* Slightly adjusted for better scaling */
+  padding: 5rem 2rem; /* More vertical padding for better centering */
+}
+
+/* Profile Section */
+#profile {
+  background: #ffffff;
+  gap: 3rem;
+  box-shadow: 0 8px 20px rgba(26, 188, 156, 0.1);
+  border-radius: 14px;
+}
+
+.section__pic-container img {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 6px solid #16a085;
+  box-shadow: 0 6px 25px rgba(22, 160, 133, 0.4);
+  transition: transform 0.3s ease;
+}
+
+.section__pic-container img:hover {
+  transform: scale(1.06);
+}
+
+.section__text {
+  max-width: 480px;
+  text-align: center;
+}
+
+.section__p1 {
+  font-size: 1.3rem;
+  color: #16a085;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  color: #2c3e50;
+}
+
+.section__text__p2 {
+  font-size: 1.2rem;
+  color: #34495e;
+  margin-bottom: 2rem;
+  line-height: 1.55;
+}
+
+.btn-container {
+  display: flex;
+  gap: 1.2rem;
+  margin-bottom: 1.8rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 0.9rem 2.2rem;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1.05rem;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  user-select: none;
+  box-shadow: 0 4px 10px rgba(26, 188, 156, 0.3);
+}
+
+.btn-color-1 {
+  background: #1abc9c;
+  color: white;
+}
+
+.btn-color-1:hover,
+.btn-color-1:focus {
+  background: #149174;
+  color: #e0f7f1;
+}
+
+.btn-color-2 {
+  background: transparent;
+  border: 2.5px solid #1abc9c;
+  color: #1abc9c;
+}
+
+.btn-color-2:hover,
+.btn-color-2:focus {
+  background: #1abc9c;
+  color: white;
+}
+
+#socials-container {
+  display: flex;
+  gap: 1.2rem;
+  justify-content: center;
+}
+
+#socials-container .icon {
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  filter: drop-shadow(0 2px 3px rgba(26, 188, 156, 0.3));
+}
+
+#socials-container .icon:hover {
+  transform: scale(1.15);
+  filter: drop-shadow(0 4px 8px rgba(26, 188, 156, 0.6));
+}
+
+/* About Section */
+#about {
+  background: #ffffff;
+  padding: 4rem 2rem; /* Consistent padding with other sections */
+  max-width: 100%;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Section Subtitle */
+#about .section__text__p1 {
+  font-size: 1.4rem;
+  color: #1abc9c;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+}
+
+/* Section Title */
+#about .title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  color: #2c3e50;
+  letter-spacing: 1.2px;
+}
+
+/* About Section Layout */
+.about-section-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 0;
+  max-width: 900px; /* Constrain content width inside the full section */
+  width: 100%; /* Allow it to take full width of its container */
+}
+
+/* About Boxes (Experience & Education) */
+.about-boxes {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+  width: 100%; /* Ensure the boxes container takes full width */
+}
+
+.details-box {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  flex-basis: calc(50% - 1rem); /* Distribute space for two columns */
+  max-width: 300px; /* Limit individual box size */
+  flex-grow: 1; /* Allow boxes to grow */
+  display: flex; /* Use flex for internal content alignment */
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Icon Resizing */
+.details-box .small-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 0.75rem;
+}
+
+/* About Description Text */
+.about-description {
+  font-size: 1.1rem;
+  color: #555f68;
+  line-height: 1.7;
+  max-width: 750px;
+  margin: 0 auto;
+  text-align: justify;
+  padding: 0 1rem;
+}
+
+/* Experience Section */
+#experience {
+  background: #eaf6f4;
+  padding: 4rem 2rem; /* Adjusted for consistency with full screen */
+  border-radius: 0; /* Remove border-radius */
+  box-shadow: none; /* Remove box-shadow */
+  margin: 0; /* Remove auto margin */
+  max-width: 100%; /* Ensure it can take full width */
+}
+
+#experience .section__text__p1 {
+  font-size: 1.3rem;
+  color: #16a085;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  margin-bottom: 0.5rem;
+}
+
+#experience .title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 2.3rem;
+  color: #2c3e50;
+}
+
+.experience-details-container {
+  max-width: 1100px;
+  width: 100%; /* Ensure it takes full width of its container */
+}
+
+.about-containers {
+  display: flex;
+  justify-content: center;
+  gap: 3.5rem;
+  flex-wrap: wrap;
+}
+
+.details-containers {
+  background: #d1eee8;
+  border-radius: 16px;
+  padding: 2.3rem;
+  box-shadow: 0 6px 18px rgba(26, 188, 156, 0.2);
+  width: 420px;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: box-shadow 0.3s ease;
+  flex-grow: 1;
+  max-width: 48%;
+}
+
+.details-containers:hover {
+  box-shadow: 0 10px 30px rgba(26, 188, 156, 0.35);
+}
+
+.experience-sub-title {
+  color: #1abc9c;
+  font-size: 1.9rem;
+  margin-bottom: 1.7rem;
+  border-bottom: 3.5px solid #1abc9c;
+  padding-bottom: 0.5rem;
+  width: 100%;
+  text-align: center;
+}
+
+.article-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  width: 100%;
+  overflow-y: auto;
+  max-height: 300px;
+}
+
+.article-container article {
+  display: flex;
+  gap: 1.1rem;
+  align-items: center;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #b0dfd7;
+  text-align: left;
+}
+
+.article-container article:last-child {
+  border-bottom: none;
+}
+
+.article-container article img.icon {
+  width: 22px;
+  height: 22px;
+  filter: invert(30%) sepia(60%) saturate(320%) hue-rotate(150deg)
+    brightness(90%) contrast(95%);
+}
+
+.article-container article h3,
+.article-container article p {
+  margin: 0;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.article-container article h3 {
+  font-size: 1.15rem;
+}
+
+.article-container article p {
+  font-size: 1rem;
+  color: #4b5d65;
+}
+
+/* Projects Section */
+#projects {
+  background: #ffffff;
+  padding: 4rem 2rem; /* Adjusted for consistency with full screen */
+  border-radius: 0; /* Remove border-radius */
+  box-shadow: none; /* Remove box-shadow */
+  margin: 0; /* Remove auto margin */
+  max-width: 100%; /* Ensure it can take full width */
+}
+
+#projects .section__text__p1 {
+  font-size: 1.3rem;
+  color: #16a085;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  margin-bottom: 0.5rem;
+}
+
+#projects .title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 2.5rem;
+  color: #2c3e50;
+}
+
+.project-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2.5rem;
+  max-width: 1200px;
+  width: 100%;
+  justify-items: center;
+  padding: 0 1rem;
+}
+
+.details-container.color-container {
+  background: #d7f2eb;
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(26, 188, 156, 0.2);
+  width: 100%;
+  max-width: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.details-container.color-container:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(26, 188, 156, 0.3);
+}
+
+.project-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 15px rgba(26, 188, 156, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.project-img:hover {
+  transform: scale(1.02);
+}
+
+.project-title {
+  color: #16a085;
+  font-size: 1.4rem;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  min-height: 2.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-btn {
+  background: #1abc9c;
+  color: white;
+  margin: 0.4rem 0.6rem;
+  width: 120px;
+  font-weight: 600;
+  border-radius: 25px;
+  padding: 0.7rem 0;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(22, 160, 133, 0.3);
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.project-btn:hover,
+.project-btn:focus {
+  background-color: #149174;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(22, 160, 133, 0.4);
+}
+
+.btn-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.btn-container a {
+  text-decoration: none;
+}
+
+/* Contact Section */
+#contact {
+  background: #eaf6f4;
+  padding: 4rem 2rem; /* Adjusted for consistency with full screen */
+  border-radius: 0; /* Remove border-radius */
+  box-shadow: none; /* Remove box-shadow */
+  margin: 0; /* Remove auto margin */
+  max-width: 100%; /* Ensure it can take full width */
+}
+
+#contact .section__text__p1 {
+  font-size: 1.3rem;
+  color: #16a085;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  margin-bottom: 0.5rem;
+}
+
+#contact .title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 2.2rem;
+  color: #2c3e50;
+}
+
+.container-info-upper-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3.5rem;
+  max-width: 900px; /* Constrain content width inside the full section */
+  width: 100%; /* Allow it to take full width of its container */
+}
+
+.contact-info-container {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  background: white;
+  padding: 1.3rem 1.8rem;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(26, 188, 156, 0.15);
+  min-width: 280px;
+  cursor: default;
+  transition: box-shadow 0.3s ease;
+  flex-grow: 1;
+  max-width: 45%;
+}
+
+.contact-info-container:hover {
+  box-shadow: 0 10px 30px rgba(26, 188, 156, 0.3);
+}
+
+.contact-icon {
+  width: 36px;
+  height: 36px;
+  filter: invert(35%) sepia(66%) saturate(400%) hue-rotate(150deg)
+    brightness(95%) contrast(95%);
+}
+
+.whatsapp-icon {
+  border-radius: 50%;
+  object-fit: cover;
+  width: 36px;
+  height: 36px;
+}
+
+.contact-info-container a {
+  text-decoration: none;
+  font-weight: 700;
+  color: #2c3e50;
+  font-size: 1.05rem;
+}
+
+.contact-info-container a:hover,
+.contact-info-container a:focus {
+  color: #16a085;
+}
+
+/* Footer */
+footer {
+  background: #2c3e50;
+  color: #ecf0f1;
+  padding: 1.8rem 2rem;
+  text-align: center;
+  font-size: 0.95rem;
+  min-height: auto; /* Footer doesn't need to be full height */
+  display: block; /* Override flex properties if applied by section */
+}
+
+footer nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  margin-bottom: 1.1rem;
+  flex-wrap: wrap;
+}
+
+footer nav ul li a {
+  color: #1abc9c;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+footer nav ul li a:hover,
+footer nav ul li a:focus {
+  color: #7ed6c9;
+}
+
+/* Scroll to top arrow */
+.icon.arrow {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25));
+  transition: transform 0.3s ease;
+  background: white;
+  border-radius: 50%;
+  padding: 6px;
+  box-shadow: 0 4px 10px rgba(26, 188, 156, 0.3);
+  z-index: 999;
+}
+
+.icon.arrow:hover {
+  transform: scale(1.12);
+  box-shadow: 0 8px 18px rgba(26, 188, 156, 0.6);
+}
+
+/* --- Media Queries for Responsiveness --- */
+
+/* For screens smaller than 1200px (typical desktop to tablet transition) */
+@media screen and (max-width: 1200px) {
+  #desktop-nav {
+    display: none; /* Hide desktop nav */
+  }
+
+  #hamburger-nav {
+    display: flex; /* Show hamburger nav */
+  }
+
+  section {
+    padding: 3rem 1.5rem; /* Adjust padding for smaller screens */
+  }
+
+  .project-container {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    padding: 0 0.5rem;
+  }
+
+  .about-containers,
+  .experience-details-container,
+  .container-info-upper-container {
+    flex-direction: column; /* Stack items vertically */
+    align-items: center; /* Center items */
+    gap: 2.5rem; /* Reduce gap */
+  }
+
+  .details-container.color-container,
+  .details-box,
+  .details-containers,
+  .contact-info-container {
+    max-width: 90%; /* Allow containers to take up more width */
+    width: auto; /* Allow width to be determined by content and max-width */
+  }
+
+  /* Specific adjustments for About section on tablet */
+  #about .about-boxes .details-box {
+    flex-basis: 80%; /* Give more width on tablet */
+    max-width: 400px; /* Adjust max width */
+  }
+}
+
+/* For screens smaller than 768px (typical tablet to mobile transition) */
+@media screen and (max-width: 768px) {
+  #home {
+    font-size: 2rem; /* Adjusted for better mobile scaling */
+    padding: 4rem 1.5rem; /* Consistent padding */
+  }
+
+  #profile {
+    flex-direction: column; /* Stack profile items */
+    padding: 3rem 1.5rem;
+  }
+
+  .section__pic-container img {
+    width: 200px; /* Slightly smaller for mobile */
+    height: 200px;
+  }
+
+  .section__text {
+    max-width: 100%; /* Allow text to take full width */
+    padding: 0 1rem; /* Add horizontal padding */
+  }
+
+  .title {
+    font-size: 2.5rem; /* Smaller title font */
+  }
+
+  .section__p1 {
+    font-size: 1.1rem; /* Smaller subtitle font */
+  }
+
+  .section__text__p2 {
+    font-size: 1rem; /* Smaller paragraph font */
+  }
+
+  .btn-container {
+    flex-direction: column; /* Stack buttons vertically */
+    gap: 1rem;
+  }
+
+  .btn {
+    width: 80%; /* Make buttons wider */
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  #socials-container {
+    gap: 1rem; /* Smaller gap for social icons */
+  }
+
+  #socials-container .icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  #about .section__text__p1 {
+    font-size: 1.2rem;
+  }
+
+  #about .title {
+    font-size: 2.2rem;
+  }
+
+  .about-boxes .details-box {
+    width: 90%; /* Ensure boxes are wider on mobile */
+    max-width: 300px; /* Limit max width further */
+    flex-basis: auto; /* Revert flex-basis to allow wrapping */
+  }
+
+  .about-description {
+    font-size: 1rem;
+    text-align: left; /* Keep left alignment for description */
+  }
+
+  #experience .title,
+  #projects .title,
+  #contact .title {
+    font-size: 2.5rem;
+  }
+
+  .details-containers {
+    min-height: auto; /* Allow height to adjust based on content */
+    padding: 1.8rem;
+    max-width: 90%; /* Make experience boxes wider */
+  }
+
+  .experience-sub-title {
+    font-size: 1.7rem;
+  }
+
+  .article-container article h3 {
+    font-size: 1.05rem;
+  }
+
+  .article-container article p {
+    font-size: 0.9rem;
+  }
+
+  .project-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 0;
+  }
+
+  .details-container.color-container {
+    max-width: 90%; /* Make project cards wider */
+    width: 100%;
+  }
+
+  .project-img {
+    height: 180px; /* Adjust project image height */
+  }
+
+  .project-title {
+    font-size: 1.2rem;
+    min-height: 2.4rem;
+  }
+
+  .project-btn {
+    width: 110px;
+    font-size: 0.9rem;
+    padding: 0.6rem 0;
+  }
+
+  .contact-info-container {
+    flex-direction: column; /* Stack icon and text */
+    text-align: center;
+    gap: 0.8rem;
+    padding: 1rem;
+    min-width: unset; /* Remove min-width constraint */
+    max-width: 90%; /* Allow contact info to take more width */
+  }
+
+  .contact-info-container a {
+    font-size: 0.95rem;
+    word-break: break-all; /* Prevent overflow for long emails/numbers */
+  }
+
+  footer nav ul {
+    flex-direction: column; /* Stack footer links */
+    gap: 1rem;
+  }
+
+  .icon.arrow {
+    width: 38px;
+    height: 38px;
+    bottom: 15px;
+    right: 15px;
+  }
+}
+
+/* For very small screens (e.g., old smartphones) */
+@media screen and (max-width: 480px) {
+  #desktop-nav .logo {
+    font-size: 1.5rem;
+  }
+
+  #hamburger-nav .logo {
+    font-size: 1.4rem;
+  }
+
+  #home {
+    font-size: 1.6rem;
+    padding: 3rem 0.8rem; /* Further adjust padding */
+  }
+
+  .section__pic-container img {
+    width: 160px; /* Smaller profile pic */
+    height: 160px;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .section__p1 {
+    font-size: 1rem;
+  }
+
+  .section__text__p2 {
+    font-size: 0.95rem;
+  }
+
+  .btn {
+    font-size: 0.9rem;
+    padding: 0.7rem 1.2rem;
+    width: 90%; /* Make buttons nearly full width */
+  }
+
+  #about .section__text__p1 {
+    font-size: 1.1rem;
+  }
+
+  #about .title {
+    font-size: 2rem;
+  }
+
+  .details-box {
+    padding: 1.2rem;
+    width: 95%; /* Make boxes almost full width */
+  }
+
+  .about-description {
+    font-size: 0.9rem; /* Slightly smaller for very small screens */
+    padding: 0 0.8rem;
+  }
+
+  #experience .title,
+  #projects .title,
+  #contact .
